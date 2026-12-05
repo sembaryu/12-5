@@ -19,7 +19,7 @@ LAYOUT: 集合のひとこと → 地図（主役）→ 場所カード。幅広
 :root{color-scheme:light dark;
 --bg:light-dark(#f4f7f1,#18201c);--paper:light-dark(#ffffff,#212a25);--ink:light-dark(#3a3532,#eee9e2);--sub:light-dark(#7a716b,#aab3ad);
 --brick:light-dark(#e2795c,#ec8f72);--sun:light-dark(#f5c451,#f2c95f);--mint:light-dark(#2f9c8a,#6fd0bd);
---road:light-dark(#ffffff,#2b3530);--block:light-dark(#fbe6d6,#3a3330);--blockw:light-dark(#ece9e2,#2a302c);--green:light-dark(#cfe6c4,#2c4433);--plaza:light-dark(#f1ede4,#26302a);--line:light-dark(#e6e1d8,#34403a)}
+--road:light-dark(#ffffff,#2b3530);--block:light-dark(#fbe6d6,#3a3330);--blockw:light-dark(#ece9e2,#2a302c);--green:light-dark(#cfe6c4,#2c4433);--plaza:light-dark(#f1ede4,#26302a);--glass:light-dark(#d6eaf0,#2b4049);--line:light-dark(#e6e1d8,#34403a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.7 "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip}
@@ -50,6 +50,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.7 "Zen Maru 
 .hrs{white-space:nowrap}
 .card a{display:inline-flex;align-items:center;min-height:44px;color:var(--mint);font-weight:700;text-decoration:none}
 .card a:hover,.card a:focus-visible{text-decoration:underline}
+.more{margin-top:10px;background:var(--bg);border-radius:14px;padding:4px 14px}
+.more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--mint);list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:'＋';margin-inline-end:8px}
+.more[open] summary::before{content:'−'}
+.more ul{margin:0 0 10px}
 .warm{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:14px 18px;margin-top:12px}
 .warm h3{margin:0 0 4px;font-size:17px;color:var(--mint)}
 .warm p{margin:0}
@@ -70,25 +76,26 @@ footer{color:var(--sub);font-size:13px}
 
   <div class="grid">
   <div class="mapbox">
-    <svg id="map" viewBox="0 0 400 620" role="img" aria-label="東京駅丸の内側の略図。駅舎を縦にして描いています">
-      <rect width="400" height="620" fill="var(--bg)"/>
+    <svg id="map" viewBox="0 0 400 740" role="img" aria-label="東京駅丸の内側の略図。駅舎を縦にして描いています">
+      <rect width="400" height="740" fill="var(--bg)"/>
       <!-- 皇居側 -->
-      <path d="M0 0H30V620H0Z" fill="var(--green)"/>
+      <path d="M0 0H30V740H0Z" fill="var(--green)"/>
       <text x="15" y="250" class="lbl2" text-anchor="middle" writing-mode="tb">皇居方面</text>
       <!-- 道路（地の色） -->
       <g fill="var(--road)">
         <rect x="30" y="272" width="280" height="58"/>
-        <rect x="96" y="0" width="20" height="620"/>
-        <rect x="208" y="0" width="22" height="620"/>
+        <rect x="96" y="0" width="20" height="740"/>
+        <rect x="208" y="0" width="22" height="740"/>
+        <rect x="30" y="616" width="370" height="24"/>
         <rect x="30" y="92" width="280" height="14"/>
         <rect x="30" y="494" width="280" height="14"/>
-        <rect x="305" y="0" width="10" height="620"/>
+        <rect x="305" y="0" width="10" height="616"/>
       </g>
       <!-- 西側のビル（名前なし） -->
       <g fill="var(--blockw)">
         <rect x="38" y="8" width="54" height="80" rx="8"/><rect x="38" y="110" width="54" height="158" rx="8"/>
         <rect x="38" y="334" width="54" height="156" rx="8"/>
-        <rect x="38" y="512" width="54" height="100" rx="8"/><rect x="120" y="8" width="84" height="80" rx="8"/>
+        <rect x="38" y="512" width="54" height="100" rx="8"/><rect x="38" y="648" width="54" height="86" rx="8"/><rect x="120" y="8" width="84" height="80" rx="8"/>
       </g>
       <!-- 駅前広場 -->
       <rect x="232" y="108" width="72" height="384" rx="14" fill="var(--plaza)"/>
@@ -100,6 +107,7 @@ footer{color:var(--sub);font-size:13px}
       <text x="69" y="304" class="lbl halo" text-anchor="middle">行幸通り</text>
       <text x="106" y="400" class="lbl2 halo" text-anchor="middle" writing-mode="tb">丸の内仲通り</text>
       <text x="219" y="560" class="lbl2" text-anchor="middle" writing-mode="tb">大名小路</text>
+      <text x="330" y="632" class="lbl2 halo" text-anchor="middle">馬場先通り</text>
       <!-- 並木の灯り -->
       <g id="lights" fill="var(--sun)"></g>
       <!-- 名前つきのビル -->
@@ -111,6 +119,9 @@ footer{color:var(--sub);font-size:13px}
         <rect x="120" y="512" width="84" height="100" rx="10"/>
       </g>
       <rect x="120" y="562" width="46" height="50" rx="8" fill="var(--brick)" opacity=".5"/>
+      <rect x="38" y="560" width="54" height="52" rx="8" fill="var(--brick)" opacity=".35"/>
+      <rect x="120" y="648" width="184" height="86" rx="10" fill="var(--block)"/>
+      <path d="M196 728 Q250 640 300 652 L300 726 Z" fill="var(--glass)"/>
       <text x="268" y="80" class="lbl" text-anchor="middle">丸の内オアゾ</text>
       <text x="162" y="256" class="lbl" text-anchor="middle">新丸ビル</text>
       <text x="162" y="476" class="lbl" text-anchor="middle">丸ビル</text>
@@ -118,6 +129,8 @@ footer{color:var(--sub);font-size:13px}
       <text x="185" y="530" class="lbl2" text-anchor="middle">丸の内</text>
       <text x="185" y="542" class="lbl2" text-anchor="middle">パークビル</text>
       <text x="143" y="606" class="lbl" text-anchor="middle" font-size="9">一号館</text>
+      <text x="65" y="606" class="lbl" text-anchor="middle" font-size="9">明治生命館</text>
+      <text x="212" y="724" class="lbl halo" text-anchor="middle">東京国際フォーラム</text>
       <!-- 駅舎 -->
       <rect x="318" y="30" width="54" height="570" rx="10" fill="var(--brick)"/>
       <rect x="312" y="122" width="66" height="50" rx="16" fill="var(--brick)"/>
@@ -127,7 +140,7 @@ footer{color:var(--sub);font-size:13px}
       <text x="345" y="151" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">北口</text>
       <text x="345" y="304" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">中央口</text>
       <text x="345" y="453" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">南口</text>
-      <g transform="translate(386 600) rotate(-15)"><path d="M0 -12L6 6H-6Z" fill="var(--ink)"/><text y="18" class="lbl2" text-anchor="middle">N</text></g>
+      <g transform="translate(386 718) rotate(-15)"><path d="M0 -12L6 6H-6Z" fill="var(--ink)"/><text y="18" class="lbl2" text-anchor="middle">N</text></g>
       <g id="pins"></g>
     </svg>
 
@@ -150,28 +163,65 @@ footer{color:var(--sub);font-size:13px}
 {
 const G='https://www.google.com/maps/search/?api=1&query=';
 const spots=[
- {n:'集',x:296,y:449,t:'集合場所',w:'JR東京駅 丸の内南口',items:['<b>14:00</b> 改札を出たところで集合'],q:'東京駅 丸の内南口'},
+ {n:'集',x:296,y:449,t:'集合場所',w:'JR東京駅 丸の内南口',items:['<b>14:00</b> 改札を出たところで集合'],q:'東京駅 丸の内南口',
+   more:{t:'東京駅のおまけ',items:[
+   '赤レンガの駅舎は1914年開業、辰野金吾の設計で国の重要文化財。2012年に創建当時の姿に復原されました',
+   '南口・北口のドームを見上げてみて。八つの角に翼を広げた約2.1mの鷲、天井には干支のレリーフ',
+   '2024年発行の新一万円札に描かれているのもこの駅舎です']}},
  {n:1,x:268,y:545,t:'KITTE（キッテ）',w:'南口のすぐ南・旧東京中央郵便局舎',items:[
    'インターメディアテク（2・3階）<span class="tag">入館無料</span><br>東京大学の学術標本が並ぶミュージアム。<span class="hrs">11:00〜20:00</span>（土曜）',
    'KITTEガーデン（6階屋上）<span class="tag">無料</span><br>東京駅を見下ろせる庭園。<span class="hrs">11:00〜22:00</span>',
-   '旧東京中央郵便局長室（4階）<br>窓いっぱいに駅舎が見える、昭和初期のお部屋'],q:'KITTE丸の内'},
+   '旧東京中央郵便局長室（4階）<br>窓いっぱいに駅舎が見える、昭和初期のお部屋'],q:'KITTE丸の内',
+   more:{t:'KITTEのおまけ',items:[
+   '1階アトリウム「WHITE KITTE」：高さ約15mのホワイトクリスマスツリー。音楽に合わせて光るライティングショーも（12/25まで）',
+   'サンタの写真スポット巡り：ツリー横の「サンタの袋ドーム」から4階旧局長室の「サンタの書斎」へ',
+   '隈研吾さんが手がけた三角形のアトリウム。じつは階ごとに壁の色が違うので、見比べてみて',
+   '1階には今も郵便局。旅先から手紙やはがきを出せます',
+   '2〜4階：日本のものづくりにこだわった雑貨店。旅の記念品探しに',
+   '地下1階「KITTE GRANCHE」：ラーメンなどおいしいものが集まるフロア']}},
  {n:2,x:162,y:410,t:'TEAPOND 丸の内店',w:'丸ビル 地下1階',items:[
    '紅茶の茶葉専門店。<span class="hrs">10:00〜20:00</span>',
-   'ドリンクのテイクアウトは現在お休み中です'],q:'TEAPOND 丸の内'},
+   'ドリンクのテイクアウトは現在お休み中です'],q:'TEAPOND 丸の内',
+   more:{t:'丸ビルのおまけ',items:[
+   '1階マルキューブ：ハリー・ポッターの世界観のクリスマスツリー。音楽に合わせて「魔法の雪」がきらめくライティングショーも（12/25まで）',
+   '35階：無料の展望スペース。皇居や東京タワーが見渡せて、晴れた日は富士山も。ソファーあり',
+   '5階テラス：赤レンガの駅舎を眺められる場所。「MARUNOUCHI TOKYO」のフォトスポットも',
+   '地下1階「マルチカ」：お惣菜やスイーツのお店が集まるフードゾーン',
+   '最初の丸ビルは1923年完成。関東大震災と戦禍を乗り越えた建物として知られています']}},
  {n:3,x:162,y:190,t:'TWG Tea 丸の内',w:'新丸ビル 地下1階',items:[
-   'シンガポールの紅茶ブランド。華やかな缶はおみやげにも。<span class="hrs">11:00〜21:00</span>'],q:'TWG Tea 丸の内'},
+   'シンガポールの紅茶ブランド。華やかな缶はおみやげにも。<span class="hrs">11:00〜21:00</span>'],q:'TWG Tea 丸の内',
+   more:{t:'新丸ビルのおまけ',items:[
+   '7階「丸の内ハウス」のテラス：自由に入れて、東京駅の駅舎が一望。ぐるりと囲むテラスで、方角ごとに景色が変わります。夜景や新宿方面の夕焼けもおすすめ',
+   '丸の内ハウスのお店でテイクアウトしたものは、テラスでいただけます',
+   '仲通りテラス（仲通り側）：冬はヒーターがあって暖かい穴場の休憩スポット',
+   '館内のあちこちにベンチやソファーがあるので、ひと休みにも']}},
  {n:4,x:268,y:42,t:'丸善 丸の内本店',w:'丸の内オアゾ 1〜4階・北口のすぐ北',items:[
-   '4階の紅茶コーナーへ。<span class="hrs">9:00〜21:00</span>'],q:'丸善 丸の内本店'},
+   '4階の紅茶コーナーへ。<span class="hrs">9:00〜21:00</span>'],q:'丸善 丸の内本店',
+   more:{t:'オアゾ・丸善のおまけ',items:[
+   '4階「M&C Cafe」：丸善の創業者・早矢仕有的が考えたといわれる「早矢仕ライス」（ハヤシライス）の店。窓から東京駅の電車も見えます。混む日は記帳して待つことも',
+   '丸善といえば梶井基次郎の『檸檬』。M&C Cafeには「檸檬」という名のデザートも',
+   '3階「Cafe 1869」：窓辺のカウンターから東京駅を発着する電車を眺められるカフェ',
+   '4階：1,000本近い万年筆が並ぶ文具売り場やギャラリー。丸善は日本で初めて万年筆を売ったお店としても知られています',
+   '丸善のはじまりは1869年、横浜の輸入商社。博物館好きなら歴史の話もどうぞ']}},
  {n:5,x:150,y:301,t:'丸の内イルミネーション',w:'丸の内仲通り・行幸通り',gold:1,items:[
    'シャンパンゴールドの並木道。16:00ごろから点灯',
    '行幸通りにはツリーとクリスマスマーケット（12/25まで）'],q:'行幸通り'},
  {n:6,x:143,y:580,t:'三菱一号館美術館',w:'赤レンガの美術館・KITTEから大名小路を渡ってすぐ',opt:1,items:[
    '「フォンタネージ――イタリアの光・心の風景」展（〜2027/1/24）',
    '<span class="hrs">10:00〜18:00</span>（入館は17:30まで）',
-   '館内にカフェ「Cafe 1894」'],q:'三菱一号館美術館'}
+   '館内にカフェ「Cafe 1894」'],q:'三菱一号館美術館'},
+ {n:7,x:65,y:584,t:'明治生命館',w:'国の重要文化財・三菱一号館から仲通りを渡ってすぐ',opt:1,items:[
+   '1934年完成の古典主義様式の建物。昭和の建物で初めて国の重要文化財に',
+   '戦後はGHQに接収され、対日理事会の会場に。マッカーサーも通った会議室を2階で見学できます',
+   '1階に展示エリアと「明治安田CAFE 丸の内」（<span class="hrs">10:30〜18:30</span>、月・火定休）',
+   '1階には美術館「静嘉堂@丸の内」も'],q:'明治生命館'},
+ {n:8,x:252,y:678,t:'東京国際フォーラム',w:'ガラス棟・馬場先通りの南、有楽町寄り',opt:1,items:[
+   'ラファエル・ヴィニオリ設計の、舟の形をしたガラス棟。高さ約60mの吹き抜け',
+   '7階からは「船底」や「竜骨」と呼ばれる構造を間近に',
+   '<span class="hrs">7:00〜23:30</span>。夜の散歩の途中にも'],q:'東京国際フォーラム ガラス棟'}
 ];
 let d='';
-for(let y=6;y<620;y+=22)d+=`<circle cx="99" cy="${y}" r="2.8"/><circle cx="113" cy="${y+11}" r="2.8"/>`;
+for(let y=6;y<740;y+=22)d+=`<circle cx="99" cy="${y}" r="2.8"/><circle cx="113" cy="${y+11}" r="2.8"/>`;
 for(let x=36;x<232;x+=22)d+=`<circle cx="${x}" cy="276" r="2.8"/><circle cx="${x+11}" cy="326" r="2.8"/>`;
 document.getElementById('lights').innerHTML=d;
 document.getElementById('pins').innerHTML=spots.map((s,i)=>{
@@ -183,6 +233,7 @@ document.getElementById('pins').innerHTML=spots.map((s,i)=>{
 document.getElementById('list').innerHTML=spots.map((s,i)=>`<article class="card${s.opt?' opt':''}${s.gold?' gold':''}" data-i="${i}" id="spot-${i}">
  <div class="ct"><span class="num">${s.n}</span><h3>${s.t}${s.opt?'<span class="tag">時間があれば</span>':''}<span class="where">${s.w}</span></h3></div>
  <ul>${s.items.map(x=>`<li>${x}</li>`).join('')}</ul>
+ ${s.more?`<details class="more"><summary>${s.more.t}</summary><ul>${s.more.items.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}
  <a href="${G+encodeURIComponent(s.q)}" target="_blank" rel="noopener">Googleマップで開く →</a></article>`).join('');
 const sel=(i,scroll)=>{
  document.querySelectorAll('.pin,.card').forEach(e=>e.classList.toggle('on',e.dataset.i==i));
